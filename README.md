@@ -55,7 +55,7 @@ It is an educational project, not an official warning service. Every number on t
 
 ## How it fits together
 
-```mermaid
+
 flowchart LR
     A["Open-Meteo<br/>CAMS ozone, UV, NO₂, haze"] --> B["FastAPI backend"]
     W["Open-Meteo<br/>weather forecast and history"] --> B
@@ -63,7 +63,6 @@ flowchart LR
     S["Sun position<br/>(calculated)"] --> B
     B <--> M["Trained models<br/>XGBoost · LSTM"]
     B --> F["Website<br/>Location · Predictions · Analytics · Dashboard"]
-```
 
 The backend is a single Python process. It fetches the data, runs the models and serves the website, so there is nothing else to set up. The trained models are included in the repository, so you do not need to train anything to run the site.
 
