@@ -27,10 +27,6 @@
 
 <br>
 
-<p align="center">
-  <img src="docs/assets/screenshot-home.png" alt="OzoneGuard AI home page" width="900">
-</p>
-
 ## What is OzoneGuard AI?
 
 UV exposure in India is high for much of the year, and ground-level ozone is one of the pollutants that builds up on hot, sunny afternoons. The numbers that describe both are out there, but they are spread across satellite products, atmospheric models and weather services, each with its own units and format.
@@ -56,21 +52,9 @@ It is an educational project, not an official warning service. Every number on t
 ## How it fits together
 
 
-flowchart LR
-    A["Open-Meteo<br/>CAMS ozone, UV, NO₂, haze"] --> B["FastAPI backend"]
-    W["Open-Meteo<br/>weather forecast and history"] --> B
-    N["NASA OMI satellite<br/>ozone layer"] --> B
-    S["Sun position<br/>(calculated)"] --> B
-    B <--> M["Trained models<br/>XGBoost · LSTM"]
-    B --> F["Website<br/>Location · Predictions · Analytics · Dashboard"]
-
 The backend is a single Python process. It fetches the data, runs the models and serves the website, so there is nothing else to set up. The trained models are included in the repository, so you do not need to train anything to run the site.
 
 ## How the forecast works
-
-<p align="center">
-  <img src="docs/assets/screenshot-forecast.png" alt="24-hour UV and ozone forecast for Hyderabad" width="900">
-</p>
 
 **What it predicts.** Hourly values for the next 24 hours of:
 
@@ -104,7 +88,7 @@ The LSTM is slightly better for the places it was trained on and for the first f
 
 ### How close is it to real measurements?
 
-The models learn to reproduce CAMS, the European atmospheric model, which works on a grid of roughly 45 km. To see how CAMS itself compares with the air people breathe, it was checked against a full year (2025) of hourly readings from seven CPCB monitoring stations in all six model cities: 56,581 matched hours.
+The models learn to reproduce CAMS, the European atmospheric model, which works on a grid of roughly 45 km. To see how CAMS itself compares with the air people breathe, it was checked against a full year (2025) of hourly readings from seven CPCB monitoring stations in six of the model cities: 56,581 matched hours.
 
 | | Ground stations | CAMS |
 |---|---:|---:|
@@ -164,14 +148,6 @@ On macOS or Linux, use `.venv/bin/python` instead of `.\.venv\Scripts\python.exe
 
 > [!TIP]
 > Running Python from inside `.venv` keeps working even if you move or rename the project folder, which breaks the usual `Activate.ps1` script.
-
-### Run it with Docker
-
-```bash
-docker compose -f deployment/docker-compose.yml up --build
-```
-
-Then open [http://localhost:8000](http://localhost:8000). Docker reads the same `.env` file.
 
 ### If something goes wrong
 
@@ -235,7 +211,6 @@ OzoneGuard-AI/
 ├── data/             A small sample for the tests; station files for validation
 ├── docs/             Method, results, limitations and setup guides
 ├── tests/            The pytest suite
-├── deployment/       Dockerfile and docker-compose.yml
 └── firebase/         Security rules for accounts and saved places
 ```
 
